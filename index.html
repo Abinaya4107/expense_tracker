@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track income and expenses and see your balance instantly.">
+  <title>Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Income &amp; Expense Tracker</h1>
+    <button type="button" id="theme-toggle" class="btn btn-outline" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <article class="card">
+        <h3>Total Income</h3>
+        <p id="total-income" class="amount income">₹0.00</p>
+      </article>
+      <article class="card">
+        <h3>Total Expenses</h3>
+        <p id="total-expense" class="amount expense">₹0.00</p>
+      </article>
+      <article class="card">
+        <h3>Balance</h3>
+        <p id="balance" class="amount">₹0.00</p>
+        <div class="convert">
+          <label for="currency">Also show in</label>
+          <select id="currency">
+            <option value="">None</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="AED">AED</option>
+          </select>
+          <p id="converted" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add transaction</h2>
+        <form id="transaction-form" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" maxlength="60" required aria-describedby="description-error">
+            <span class="error" id="description-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" name="amount" min="0.01" step="0.01" inputmode="decimal" required aria-describedby="amount-error">
+            <span class="error" id="amount-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="type">Type</label>
+            <select id="type" name="type" required aria-describedby="type-error">
+              <option value="">Select type</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <span class="error" id="type-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required aria-describedby="category-error">
+              <option value="">Select type first</option>
+            </select>
+            <span class="error" id="category-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required aria-describedby="date-error">
+            <span class="error" id="date-error" role="alert"></span>
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Add transaction</button>
+            <button type="button" id="cancel-btn" class="btn btn-outline" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">Transactions</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="filter-type">Show</label>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Description or category">
+          </div>
+          <button type="button" id="export-btn" class="btn btn-outline">Export CSV</button>
+        </div>
+        <p id="empty-state" class="empty"></p>
+        <ul id="transaction-list" class="transaction-list"></ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Expenses by category</h2>
+      <p id="chart-empty" class="empty">Add an expense to see the breakdown.</p>
+      <ul id="chart" class="chart"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with HTML, CSS and JavaScript. Data stays in your browser.</p>
+    <p><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
